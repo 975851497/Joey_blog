@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>门控循环单元（GRU） | 一片云</title><meta name="author" content="一片云"><meta name="copyright" content="一片云"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="门控循环单元（GRU）详解">
+<meta property="og:type" content="article">
+<meta property="og:title" content="门控循环单元（GRU）">
+<meta property="og:url" content="http://example.com/2022/11/20/Py---LSTM%E7%9A%84%E6%BC%94%E8%BF%9BGRU/index.html">
+<meta property="og:site_name" content="一片云">
+<meta property="og:description" content="门控循环单元（GRU）详解">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/img/bg_1.jpg">
+<meta property="article:published_time" content="2022-11-19T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-03-19T08:15:30.197Z">
+<meta property="article:author" content="一片云">
+<meta property="article:tag" content="深度学习 GRU RNN 序列模型 PyTorch">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/img/bg_1.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "门控循环单元（GRU）",
+  "url": "http://example.com/2022/11/20/Py---LSTM%E7%9A%84%E6%BC%94%E8%BF%9BGRU/",
+  "image": "http://example.com/img/bg_1.jpg",
+  "datePublished": "2022-11-19T16:00:00.000Z",
+  "dateModified": "2026-03-19T08:15:30.197Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "一片云",
+      "url": "http://example.com"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://example.com/2022/11/20/Py---LSTM%E7%9A%84%E6%BC%94%E8%BF%9BGRU/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'medium_zoom',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '门控循环单元（GRU）',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><style> /* 针对文章详情页的顶部图区域，强制背景透明 */ .post #page-header { background: transparent !important; background-image: none !important; } </style><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(https://www.shimmerl.top/themes/theme-Serenity/assets/public/labixiaoxi.webp);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://blog.anxko.cn/_astro/avatar.BCqx81S1_Z2wHDRh.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">13</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">16</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 链接</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/bg_1.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">一片云</span></a><a class="nav-page-title" href="/"><span class="site-name">门控循环单元（GRU）</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 链接</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">门控循环单元（GRU）</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2022-11-19T16:00:00.000Z" title="发表于 2022-11-20 00:00:00">2022-11-20</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-03-19T08:15:30.197Z" title="更新于 2026-03-19 16:15:30">2026-03-19</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="门控循环单元（GRU）详解"><a href="#门控循环单元（GRU）详解" class="headerlink" title="门控循环单元（GRU）详解"></a>门控循环单元（GRU）详解</h1><span id="more"></span>
+
+<h2 id="一、为什么需要GRU？"><a href="#一、为什么需要GRU？" class="headerlink" title="一、为什么需要GRU？"></a>一、为什么需要GRU？</h2><p>LSTM虽然解决了RNN的长期依赖问题，但其结构相对复杂，参数量多，训练较慢。<strong>GRU（Gated Recurrent Unit）</strong> 是LSTM的一种简化变体，由Cho等人于2014年提出。它将LSTM的遗忘门和输入门合并为<strong>更新门</strong>，并融合了细胞状态与隐藏状态，在保持性能的同时减少了参数量，训练效率更高。</p>
+<h2 id="二、GRU的核心思想"><a href="#二、GRU的核心思想" class="headerlink" title="二、GRU的核心思想"></a>二、GRU的核心思想</h2><p>GRU同样使用门控机制控制信息流动，但只有两个门：</p>
+<ul>
+<li><strong>更新门</strong> (z_t)：控制前一时刻的隐藏状态有多少保留到当前时刻</li>
+<li><strong>重置门</strong> (r_t)：控制如何将前一时刻的隐藏状态与当前输入结合</li>
+</ul>
+<p>GRU没有独立的细胞状态，直接使用隐藏状态(h_t)传递信息。</p>
+<h2 id="三、门控机制详解"><a href="#三、门控机制详解" class="headerlink" title="三、门控机制详解"></a>三、门控机制详解</h2><h3 id="1-重置门"><a href="#1-重置门" class="headerlink" title="1. 重置门"></a>1. 重置门</h3><p>[<br>r_t &#x3D; \sigma(W_r \cdot [h_{t-1}, x_t] + b_r)<br>]<br>重置门决定忽略前一时刻隐藏状态的程度。(r_t)接近0时，模型会忽略过去的隐藏状态，只根据当前输入生成候选隐藏状态。</p>
+<h3 id="2-更新门"><a href="#2-更新门" class="headerlink" title="2. 更新门"></a>2. 更新门</h3><p>[<br>z_t &#x3D; \sigma(W_z \cdot [h_{t-1}, x_t] + b_z)<br>]<br>更新门决定将多少过去的信息传递到未来。它同时起到了LSTM中遗忘门和输入门的作用。</p>
+<h3 id="3-候选隐藏状态"><a href="#3-候选隐藏状态" class="headerlink" title="3. 候选隐藏状态"></a>3. 候选隐藏状态</h3><p>[<br>\tilde{h}<em>t &#x3D; \tanh(W_h \cdot [r_t * h</em>{t-1}, x_t] + b_h)<br>]<br>候选隐藏状态结合了重置门过滤后的历史信息与当前输入。</p>
+<h3 id="4-最终隐藏状态"><a href="#4-最终隐藏状态" class="headerlink" title="4. 最终隐藏状态"></a>4. 最终隐藏状态</h3><p>[<br>h_t &#x3D; (1 - z_t) * h_{t-1} + z_t * \tilde{h}_t<br>]<br>更新门平衡了旧状态和候选状态：(z_t)越大，候选状态贡献越多；(z_t)越小，旧状态保留越多。</p>
+<h2 id="四、PyTorch实战"><a href="#四、PyTorch实战" class="headerlink" title="四、PyTorch实战"></a>四、PyTorch实战</h2><h3 id="1-基础GRU层"><a href="#1-基础GRU层" class="headerlink" title="1. 基础GRU层"></a>1. 基础GRU层</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn</span><br><span class="line"></span><br><span class="line"><span class="comment"># 定义GRU</span></span><br><span class="line">gru = nn.GRU(input_size=<span class="number">10</span>,    <span class="comment"># 输入特征维度</span></span><br><span class="line">             hidden_size=<span class="number">20</span>,   <span class="comment"># 隐藏层维度</span></span><br><span class="line">             num_layers=<span class="number">2</span>,     <span class="comment"># 堆叠层数</span></span><br><span class="line">             batch_first=<span class="literal">True</span>) <span class="comment"># 输入形状为 (batch, seq, feature)</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 随机输入: batch=5, seq_len=3, input_size=10</span></span><br><span class="line">x = torch.randn(<span class="number">5</span>, <span class="number">3</span>, <span class="number">10</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 初始隐藏状态（默认全0）</span></span><br><span class="line">h0 = torch.randn(<span class="number">2</span>, <span class="number">5</span>, <span class="number">20</span>)  <span class="comment"># (num_layers, batch, hidden)</span></span><br><span class="line"></span><br><span class="line">out, hn = gru(x, h0)</span><br><span class="line"><span class="built_in">print</span>(out.shape)  <span class="comment"># (5, 3, 20)</span></span><br><span class="line"><span class="built_in">print</span>(hn.shape)   <span class="comment"># (2, 5, 20)</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="2-用GRU做情感分类示例"><a href="#2-用GRU做情感分类示例" class="headerlink" title="2. 用GRU做情感分类示例"></a>2. 用GRU做情感分类示例</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">GRUClassifier</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, vocab_size, embed_dim, hidden_dim, num_layers, num_classes</span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        <span class="variable language_">self</span>.embedding = nn.Embedding(vocab_size, embed_dim)</span><br><span class="line">        <span class="variable language_">self</span>.gru = nn.GRU(embed_dim, hidden_dim, num_layers, batch_first=<span class="literal">True</span>)</span><br><span class="line">        <span class="variable language_">self</span>.fc = nn.Linear(hidden_dim, num_classes)</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line">        <span class="comment"># x: (batch, seq_len)</span></span><br><span class="line">        emb = <span class="variable language_">self</span>.embedding(x)          <span class="comment"># (batch, seq_len, embed_dim)</span></span><br><span class="line">        out, hn = <span class="variable language_">self</span>.gru(emb)          <span class="comment"># out: (batch, seq_len, hidden_dim)</span></span><br><span class="line">        <span class="comment"># 取最后一个时间步的输出</span></span><br><span class="line">        last_out = out[:, -<span class="number">1</span>, :]          <span class="comment"># (batch, hidden_dim)</span></span><br><span class="line">        logits = <span class="variable language_">self</span>.fc(last_out)        <span class="comment"># (batch, num_classes)</span></span><br><span class="line">        <span class="keyword">return</span> logits</span><br><span class="line"></span><br><span class="line"><span class="comment"># 使用示例</span></span><br><span class="line">model = GRUClassifier(vocab_size=<span class="number">10000</span>, embed_dim=<span class="number">128</span>, hidden_dim=<span class="number">256</span>, num_layers=<span class="number">2</span>, num_classes=<span class="number">2</span>)</span><br><span class="line">x = torch.randint(<span class="number">0</span>, <span class="number">10000</span>, (<span class="number">16</span>, <span class="number">20</span>))  <span class="comment"># 16个句子，每个长度20</span></span><br><span class="line">y = model(x)</span><br><span class="line"><span class="built_in">print</span>(y.shape)  <span class="comment"># (16, 2)</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="3-训练循环简例"><a href="#3-训练循环简例" class="headerlink" title="3. 训练循环简例"></a>3. 训练循环简例</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">criterion = nn.CrossEntropyLoss()</span><br><span class="line">optimizer = torch.optim.Adam(model.parameters(), lr=<span class="number">0.001</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">10</span>):</span><br><span class="line">    optimizer.zero_grad()</span><br><span class="line">    outputs = model(x)</span><br><span class="line">    loss = criterion(outputs, torch.randint(<span class="number">0</span>, <span class="number">2</span>, (<span class="number">16</span>,)))  <span class="comment"># 随机标签示例</span></span><br><span class="line">    loss.backward()</span><br><span class="line">    optimizer.step()</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&#x27;Epoch <span class="subst">&#123;epoch+<span class="number">1</span>&#125;</span>, Loss: <span class="subst">&#123;loss.item():<span class="number">.4</span>f&#125;</span>&#x27;</span>)</span><br></pre></td></tr></table></figure>
+
+<h2 id="五、GRU-vs-LSTM"><a href="#五、GRU-vs-LSTM" class="headerlink" title="五、GRU vs LSTM"></a>五、GRU vs LSTM</h2><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>LSTM</th>
+<th>GRU</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>门数量</strong></td>
+<td>3个（遗忘、输入、输出）</td>
+<td>2个（更新、重置）</td>
+</tr>
+<tr>
+<td><strong>细胞状态</strong></td>
+<td>有独立的细胞状态(c_t)</td>
+<td>无，直接使用隐藏状态(h_t)</td>
+</tr>
+<tr>
+<td><strong>参数量</strong></td>
+<td>多（约3倍于隐藏维度的平方）</td>
+<td>少（约2倍于隐藏维度的平方）</td>
+</tr>
+<tr>
+<td><strong>训练速度</strong></td>
+<td>较慢</td>
+<td>较快</td>
+</tr>
+<tr>
+<td><strong>表达能力</strong></td>
+<td>强（更灵活）</td>
+<td>略弱（但多数任务差异不大）</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>需要精细控制记忆的任务</td>
+<td>数据量较小或对速度敏感的任务</td>
+</tr>
+</tbody></table>
+<p>研究表明，在多项任务中GRU能达到与LSTM相当的性能，但训练更快。因此GRU常作为LSTM的轻量替代品。</p>
+<h2 id="六、GRU的优缺点"><a href="#六、GRU的优缺点" class="headerlink" title="六、GRU的优缺点"></a>六、GRU的优缺点</h2><p><strong>优点：</strong></p>
+<ul>
+<li>结构简单，参数量少，训练速度快</li>
+<li>不易过拟合（在小数据集上表现更好）</li>
+<li>同样能缓解梯度消失，捕捉长距离依赖</li>
+</ul>
+<p><strong>缺点：</strong></p>
+<ul>
+<li>表达能力略弱于LSTM（理论上）</li>
+<li>仍为串行计算，无法并行（与LSTM相同）</li>
+</ul>
+<h2 id="七、应用场景"><a href="#七、应用场景" class="headerlink" title="七、应用场景"></a>七、应用场景</h2><p>GRU广泛应用于需要处理序列数据的各类任务，尤其适合计算资源受限或需要快速迭代的场景：</p>
+<ul>
+<li><strong>文本分类</strong>（如情感分析、垃圾邮件检测）</li>
+<li><strong>机器翻译</strong>（编码器-解码器框架）</li>
+<li><strong>语音识别</strong>（声学模型）</li>
+<li><strong>时间序列预测</strong>（股票、天气、电力）</li>
+<li><strong>生成任务</strong>（文本生成、诗歌创作）</li>
+</ul>
+<h2 id="八、总结"><a href="#八、总结" class="headerlink" title="八、总结"></a>八、总结</h2><p>GRU是LSTM的一种高效简化版本，通过融合门控机制减少了参数量，同时保持了处理长期依赖的能力。它在多数任务中能达到与LSTM相当的性能，但训练更快，是实践中值得优先尝试的循环神经网络变体。理解GRU有助于深入掌握现代序列模型的设计思想，并为选择合适模型提供依据。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://example.com">一片云</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://example.com/2022/11/20/Py---LSTM%E7%9A%84%E6%BC%94%E8%BF%9BGRU/">http://example.com/2022/11/20/Py---LSTM%E7%9A%84%E6%BC%94%E8%BF%9BGRU/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://example.com" target="_blank">一片云</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-GRU-RNN-%E5%BA%8F%E5%88%97%E6%A8%A1%E5%9E%8B-PyTorch/">深度学习 GRU RNN 序列模型 PyTorch</a></div><div class="post-share"><div class="social-share" data-image="/img/bg_1.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>赞助</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/vxpay.jpg" target="_blank"><img class="post-qr-code-img" src="/img/vxpay.jpg" alt="wechat"/></a><div class="post-qr-code-desc">wechat</div></li><li class="reward-item"><a href="/img/alipay.jpg" target="_blank"><img class="post-qr-code-img" src="/img/alipay.jpg" alt="alipay"/></a><div class="post-qr-code-desc">alipay</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2022/12/18/Py---Seq2Seq%E6%A8%A1%E5%9E%8B%E5%88%9D%E8%AF%86/" title="序列到序列模型(Seq2Seq)"><img class="cover" src="/img/bg_5.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">序列到序列模型(Seq2Seq)</div></div><div class="info-2"><div class="info-item-1">序列到序列模型（Seq2Seq）详解  一、什么是Seq2Seq？序列到序列（Sequence-to-Sequence, Seq2Seq）模型是一类将输入序列映射为输出序列的深度学习框架，由Sutskever等人于2014年提出。它解决了传统神经网络无法处理变长输入输出的问题，成为机器翻译、文本摘要、对话系统等任务的基础。 核心思想：使用两个RNN（或其变体）分别作为编码器和解码器：  编码器：读取输入序列，将其编码为一个固定长度的上下文向量 解码器：根据上下文向量，逐步生成输出序列  二、基础架构1. 编码器编码器通常是一个RNN（LSTM&#x2F;GRU），逐个时间步读取输入序列 (x_1, x_2, …, x_T)，更新隐藏状态 (h_t)。最终隐藏状态 (h_T)（或所有状态的聚合）作为上下文向量 (c) 传递给解码器。 2. 解码器解码器是另一个RNN，以上下文向量 (c) 作为初始隐藏状态 (s_0 &#x3D; c)，并逐步生成输出序列 (y_1, y_2, …, y_{T’})。每个时间步的输入是上一时刻的输出（训练时常用真实标签，即教师强制），隐藏状态更新公式...</div></div></div></a><a class="pagination-related" href="/2022/10/18/Py---RNN%E7%9A%84%E6%BC%94%E8%BF%9BLSTM/" title="长短期记忆网络（LSTM）"><img class="cover" src="/img/bg_2.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">长短期记忆网络（LSTM）</div></div><div class="info-2"><div class="info-item-1">长短期记忆网络（LSTM）深入解析  一、为什么需要LSTM？传统RNN在处理长序列时面临梯度消失&#x2F;爆炸问题，导致难以学习长期依赖关系。例如，预测一段话末尾的词可能需要依赖开头的信息，而RNN的梯度在反向传播中指数衰减，使得早期信息无法更新权重。 LSTM（Long Short-Term Memory） 通过引入门控机制和细胞状态，让网络能够自主选择记住或遗忘信息，从而有效捕捉长距离依赖。 二、LSTM的核心思想LSTM的核心是细胞状态（cell state）(C_t)，它像一条信息传送带，贯穿整个序列，只经过少量线性变换，梯度可以顺畅流动。三个门控单元控制信息的流入与流出：  遗忘门：决定丢弃哪些旧信息 输入门：决定存储哪些新信息 输出门：决定输出哪些信息   三、门控机制详解1. 遗忘门[f_t &#x3D; \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)]读取 (h_{t-1}) 和 (x_t)，输出0~1之间的值，1表示“完全保留”，0表示“完全遗忘”。 2. 输入门[i_t &#x3D; \sigma(W_i \cdot [h_{...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://blog.anxko.cn/_astro/avatar.BCqx81S1_Z2wHDRh.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">一片云</div><div class="author-info-description">一片云落入掌心渺渺万里何处寻</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">13</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">16</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://space.bilibili.com/7670096?spm_id_from=333.1387.0.0"><i class="fa-brands fa-bilibili"></i><span>求关注喵</span></a><div class="card-info-social-icons"><a class="social-icon" href="/img/qq_friend.jpg" target="_blank" title="扫码加我QQ好友"><i class="fa-brands fa-qq" style="color: #24292e;"></i></a><a class="social-icon" href="/img/vx_friend.jpg" target="_blank" title="扫码加我微信好友"><i class="fa-brands fa-weixin" style="color: #4a7dbe;"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%97%A8%E6%8E%A7%E5%BE%AA%E7%8E%AF%E5%8D%95%E5%85%83%EF%BC%88GRU%EF%BC%89%E8%AF%A6%E8%A7%A3"><span class="toc-number">1.</span> <span class="toc-text">门控循环单元（GRU）详解</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81GRU%EF%BC%9F"><span class="toc-number">1.1.</span> <span class="toc-text">一、为什么需要GRU？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81GRU%E7%9A%84%E6%A0%B8%E5%BF%83%E6%80%9D%E6%83%B3"><span class="toc-number">1.2.</span> <span class="toc-text">二、GRU的核心思想</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E9%97%A8%E6%8E%A7%E6%9C%BA%E5%88%B6%E8%AF%A6%E8%A7%A3"><span class="toc-number">1.3.</span> <span class="toc-text">三、门控机制详解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%87%8D%E7%BD%AE%E9%97%A8"><span class="toc-number">1.3.1.</span> <span class="toc-text">1. 重置门</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%9B%B4%E6%96%B0%E9%97%A8"><span class="toc-number">1.3.2.</span> <span class="toc-text">2. 更新门</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%80%99%E9%80%89%E9%9A%90%E8%97%8F%E7%8A%B6%E6%80%81"><span class="toc-number">1.3.3.</span> <span class="toc-text">3. 候选隐藏状态</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E6%9C%80%E7%BB%88%E9%9A%90%E8%97%8F%E7%8A%B6%E6%80%81"><span class="toc-number">1.3.4.</span> <span class="toc-text">4. 最终隐藏状态</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81PyTorch%E5%AE%9E%E6%88%98"><span class="toc-number">1.4.</span> <span class="toc-text">四、PyTorch实战</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%9F%BA%E7%A1%80GRU%E5%B1%82"><span class="toc-number">1.4.1.</span> <span class="toc-text">1. 基础GRU层</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%94%A8GRU%E5%81%9A%E6%83%85%E6%84%9F%E5%88%86%E7%B1%BB%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.4.2.</span> <span class="toc-text">2. 用GRU做情感分类示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%AE%AD%E7%BB%83%E5%BE%AA%E7%8E%AF%E7%AE%80%E4%BE%8B"><span class="toc-number">1.4.3.</span> <span class="toc-text">3. 训练循环简例</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81GRU-vs-LSTM"><span class="toc-number">1.5.</span> <span class="toc-text">五、GRU vs LSTM</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81GRU%E7%9A%84%E4%BC%98%E7%BC%BA%E7%82%B9"><span class="toc-number">1.6.</span> <span class="toc-text">六、GRU的优缺点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-number">1.7.</span> <span class="toc-text">七、应用场景</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E6%80%BB%E7%BB%93"><span class="toc-number">1.8.</span> <span class="toc-text">八、总结</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2024/01/15/Py---angchain/" title="LangChain 入门与实践指南"><img src="/img/bg_1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LangChain 入门与实践指南"/></a><div class="content"><a class="title" href="/2024/01/15/Py---angchain/" title="LangChain 入门与实践指南">LangChain 入门与实践指南</a><time datetime="2024-01-15T02:00:00.000Z" title="发表于 2024-01-15 10:00:00">2024-01-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2023/03/20/Py---%E9%9D%A9%E5%91%BD%E6%80%A7%E6%9E%B6%E6%9E%84Transformer/" title="Transformer"><img src="/img/bg_4.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Transformer"/></a><div class="content"><a class="title" href="/2023/03/20/Py---%E9%9D%A9%E5%91%BD%E6%80%A7%E6%9E%B6%E6%9E%84Transformer/" title="Transformer">Transformer</a><time datetime="2023-03-19T16:00:00.000Z" title="发表于 2023-03-20 00:00:00">2023-03-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2023/02/15/Py---Seq2Seq+Attention/" title="Seq2Seq + Attention"><img src="/img/bg_3.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Seq2Seq + Attention"/></a><div class="content"><a class="title" href="/2023/02/15/Py---Seq2Seq+Attention/" title="Seq2Seq + Attention">Seq2Seq + Attention</a><time datetime="2023-02-14T16:00:00.000Z" title="发表于 2023-02-15 00:00:00">2023-02-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2022/12/18/Py---Seq2Seq%E6%A8%A1%E5%9E%8B%E5%88%9D%E8%AF%86/" title="序列到序列模型(Seq2Seq)"><img src="/img/bg_5.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="序列到序列模型(Seq2Seq)"/></a><div class="content"><a class="title" href="/2022/12/18/Py---Seq2Seq%E6%A8%A1%E5%9E%8B%E5%88%9D%E8%AF%86/" title="序列到序列模型(Seq2Seq)">序列到序列模型(Seq2Seq)</a><time datetime="2022-12-17T16:00:00.000Z" title="发表于 2022-12-18 00:00:00">2022-12-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2022/11/20/Py---LSTM%E7%9A%84%E6%BC%94%E8%BF%9BGRU/" title="门控循环单元（GRU）"><img src="/img/bg_1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="门控循环单元（GRU）"/></a><div class="content"><a class="title" href="/2022/11/20/Py---LSTM%E7%9A%84%E6%BC%94%E8%BF%9BGRU/" title="门控循环单元（GRU）">门控循环单元（GRU）</a><time datetime="2022-11-19T16:00:00.000Z" title="发表于 2022-11-20 00:00:00">2022-11-20</time></div></div></div></div></div></div></main><footer id="footer" style="background: transparent;"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 一片云</span></div><div class="footer_custom_text">欢迎来到我的博客!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="17729789137" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"model":{"jsonPath":"/live2dw/assets/hijiki.model.json"},"display":{"position":"left","width":150,"height":350},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginModelPath":"assets/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

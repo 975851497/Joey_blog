@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>一片云 - 一片云飘向远方</title><meta name="author" content="一片云"><meta name="copyright" content="一片云"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="一片云落入掌心渺渺万里何处寻">
+<meta property="og:type" content="website">
+<meta property="og:title" content="一片云">
+<meta property="og:url" content="http://example.com/index.html">
+<meta property="og:site_name" content="一片云">
+<meta property="og:description" content="一片云落入掌心渺渺万里何处寻">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.anxko.cn/_astro/avatar.BCqx81S1_Z2wHDRh.webp">
+<meta property="article:author" content="一片云">
+<meta property="article:tag" content="博客,云">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://blog.anxko.cn/_astro/avatar.BCqx81S1_Z2wHDRh.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "一片云",
+  "alternateName": [
+    "一片云飘向远方",
+    "example.com"
+  ],
+  "url": "http://example.com/"
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://example.com/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'medium_zoom',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '一片云',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'home'
+}</script><style> /* 针对文章详情页的顶部图区域，强制背景透明 */ .post #page-header { background: transparent !important; background-image: none !important; } </style><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(https://www.shimmerl.top/themes/theme-Serenity/assets/public/labixiaoxi.webp);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://blog.anxko.cn/_astro/avatar.BCqx81S1_Z2wHDRh.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">13</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">16</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 链接</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></li></ul></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background-image: url(https://www.shimmerl.top/themes/theme-Serenity/assets/public/labixiaoxi.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">一片云</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 链接</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">一片云</h1><div id="site-subtitle"><span id="subtitle"></span></div><div id="site_social_icons"><a class="social-icon" href="/img/qq_friend.jpg" target="_blank" title="扫码加我QQ好友"><i class="fa-brands fa-qq" style="color: #24292e;"></i></a><a class="social-icon" href="/img/vx_friend.jpg" target="_blank" title="扫码加我微信好友"><i class="fa-brands fa-weixin" style="color: #4a7dbe;"></i></a></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="post_cover left"><a href="/2024/01/15/Py---angchain/" title="LangChain 入门与实践指南"><img class="post-bg" src="/img/bg_1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LangChain 入门与实践指南"></a></div><div class="recent-post-info"><a class="article-title" href="/2024/01/15/Py---angchain/" title="LangChain 入门与实践指南">LangChain 入门与实践指南</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2024-01-15T02:00:00.000Z" title="发表于 2024-01-15 10:00:00">2024-01-15</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/">技术笔记</a></span></div><div class="content">本文系统介绍LangChain的核心概念、主要模块，并通过完整的RAG应用案例，帮助开发者快速上手这个强大的LLM应用开发框架。</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/2023/03/20/Py---%E9%9D%A9%E5%91%BD%E6%80%A7%E6%9E%B6%E6%9E%84Transformer/" title="Transformer"><img class="post-bg" src="/img/bg_4.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Transformer"></a></div><div class="recent-post-info"><a class="article-title" href="/2023/03/20/Py---%E9%9D%A9%E5%91%BD%E6%80%A7%E6%9E%B6%E6%9E%84Transformer/" title="Transformer">Transformer</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-03-19T16:00:00.000Z" title="发表于 2023-03-20 00:00:00">2023-03-20</time></span></div><div class="content">Transformer 完全解析：从注意力机制到革命性架构  一、为什么需要Transformer？在Transformer出现之前，RNN及其变体（LSTM&#x2F;GRU）是处理序列任务的主流模型。但它们存在两个致命缺陷：  串行计算：必须按时间步顺序处理，无法并行，训练效率低。 长距离依赖：即使有门控机制，长序列的信息传递仍有损耗。  2017年，Google在论文《Attention Is All You Need》中提出了Transformer，完全抛弃RNN结构，仅依赖注意力机制，实现了并行计算和全局感受野，彻底改变了NLP领域。 二、Transformer核心思想Transformer遵循编码器-解码器架构，但内部全部由自注意力和前馈网络组成。  自注意力：计算序列中每个位置与其他所有位置的相关性，捕捉全局依赖。 多头注意力：并行多个自注意力，关注不同维度的信息。 位置编码：为序列添加位置信息，弥补自注意力对顺序不敏感的缺陷。  三、模型架构详解 1. 输入嵌入与位置编码由于自注意力无法感知词序，需要显式添加位置信息：[PE_{(pos, 2i)} &#x3D; ...</div></div></div><div class="recent-post-item"><div class="post_cover left"><a href="/2023/02/15/Py---Seq2Seq+Attention/" title="Seq2Seq + Attention"><img class="post-bg" src="/img/bg_3.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Seq2Seq + Attention"></a></div><div class="recent-post-info"><a class="article-title" href="/2023/02/15/Py---Seq2Seq+Attention/" title="Seq2Seq + Attention">Seq2Seq + Attention</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2023-02-14T16:00:00.000Z" title="发表于 2023-02-15 00:00:00">2023-02-15</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/">技术笔记</a></span></div><div class="content">Seq2Seq + Attention：让模型学会关注重点  一、经典Seq2Seq的瓶颈在基础的Seq2Seq模型中，编码器将整个输入序列压缩成一个固定长度的上下文向量（通常是最后一个时间步的隐藏状态）。解码器仅基于这个向量生成输出序列。 这种方法存在明显缺陷：  信息瓶颈：当输入序列较长时，单一向量难以承载所有信息，早期输入会被“遗忘”。 长距离依赖弱：解码器无法直接访问输入序列的细节，导致生成质量下降，尤其是在机器翻译等任务中。  二、注意力机制的引入为了解决上述问题，Bahdanau等人于2015年提出了注意力机制（Attention Mechanism）。其核心思想是：在解码每个时间步时，模型自动关注输入序列中最相关的部分，而不是依赖单一的上下文向量。 直观理解：翻译句子“I love you”时，生成“我”应该关注“I”，生成“爱”应该关注“love”，生成“你”应该关注“you”。注意力机制正是实现这种动态对齐的关键。 三、注意力机制原理1. 基本步骤假设编码器输出所有时间步的隐藏状态 ( h_1, h_2, …, h_T )，解码器在当前时间步 ( t ) 的隐藏...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/2022/12/18/Py---Seq2Seq%E6%A8%A1%E5%9E%8B%E5%88%9D%E8%AF%86/" title="序列到序列模型(Seq2Seq)"><img class="post-bg" src="/img/bg_5.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="序列到序列模型(Seq2Seq)"></a></div><div class="recent-post-info"><a class="article-title" href="/2022/12/18/Py---Seq2Seq%E6%A8%A1%E5%9E%8B%E5%88%9D%E8%AF%86/" title="序列到序列模型(Seq2Seq)">序列到序列模型(Seq2Seq)</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2022-12-17T16:00:00.000Z" title="发表于 2022-12-18 00:00:00">2022-12-18</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/">技术笔记</a></span></div><div class="content">序列到序列模型（Seq2Seq）详解  一、什么是Seq2Seq？序列到序列（Sequence-to-Sequence, Seq2Seq）模型是一类将输入序列映射为输出序列的深度学习框架，由Sutskever等人于2014年提出。它解决了传统神经网络无法处理变长输入输出的问题，成为机器翻译、文本摘要、对话系统等任务的基础。 核心思想：使用两个RNN（或其变体）分别作为编码器和解码器：  编码器：读取输入序列，将其编码为一个固定长度的上下文向量 解码器：根据上下文向量，逐步生成输出序列  二、基础架构1. 编码器编码器通常是一个RNN（LSTM&#x2F;GRU），逐个时间步读取输入序列 (x_1, x_2, …, x_T)，更新隐藏状态 (h_t)。最终隐藏状态 (h_T)（或所有状态的聚合）作为上下文向量 (c) 传递给解码器。 2. 解码器解码器是另一个RNN，以上下文向量 (c) 作为初始隐藏状态 (s_0 &#x3D; c)，并逐步生成输出序列 (y_1, y_2, …, y_{T’})。每个时间步的输入是上一时刻的输出（训练时常用真实标签，即教师强制），隐藏状态更新公式...</div></div></div><div class="recent-post-item"><div class="post_cover left"><a href="/2022/11/20/Py---LSTM%E7%9A%84%E6%BC%94%E8%BF%9BGRU/" title="门控循环单元（GRU）"><img class="post-bg" src="/img/bg_1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="门控循环单元（GRU）"></a></div><div class="recent-post-info"><a class="article-title" href="/2022/11/20/Py---LSTM%E7%9A%84%E6%BC%94%E8%BF%9BGRU/" title="门控循环单元（GRU）">门控循环单元（GRU）</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2022-11-19T16:00:00.000Z" title="发表于 2022-11-20 00:00:00">2022-11-20</time></span></div><div class="content">门控循环单元（GRU）详解  一、为什么需要GRU？LSTM虽然解决了RNN的长期依赖问题，但其结构相对复杂，参数量多，训练较慢。GRU（Gated Recurrent Unit） 是LSTM的一种简化变体，由Cho等人于2014年提出。它将LSTM的遗忘门和输入门合并为更新门，并融合了细胞状态与隐藏状态，在保持性能的同时减少了参数量，训练效率更高。 二、GRU的核心思想GRU同样使用门控机制控制信息流动，但只有两个门：  更新门 (z_t)：控制前一时刻的隐藏状态有多少保留到当前时刻 重置门 (r_t)：控制如何将前一时刻的隐藏状态与当前输入结合  GRU没有独立的细胞状态，直接使用隐藏状态(h_t)传递信息。 三、门控机制详解1. 重置门[r_t &#x3D; \sigma(W_r \cdot [h_{t-1}, x_t] + b_r)]重置门决定忽略前一时刻隐藏状态的程度。(r_t)接近0时，模型会忽略过去的隐藏状态，只根据当前输入生成候选隐藏状态。 2. 更新门[z_t &#x3D; \sigma(W_z \cdot [h_{t-1}, x_t] + b_z)]更新门决定...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/2022/10/18/Py---RNN%E7%9A%84%E6%BC%94%E8%BF%9BLSTM/" title="长短期记忆网络（LSTM）"><img class="post-bg" src="/img/bg_2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="长短期记忆网络（LSTM）"></a></div><div class="recent-post-info"><a class="article-title" href="/2022/10/18/Py---RNN%E7%9A%84%E6%BC%94%E8%BF%9BLSTM/" title="长短期记忆网络（LSTM）">长短期记忆网络（LSTM）</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2022-10-17T16:00:00.000Z" title="发表于 2022-10-18 00:00:00">2022-10-18</time></span></div><div class="content">长短期记忆网络（LSTM）深入解析  一、为什么需要LSTM？传统RNN在处理长序列时面临梯度消失&#x2F;爆炸问题，导致难以学习长期依赖关系。例如，预测一段话末尾的词可能需要依赖开头的信息，而RNN的梯度在反向传播中指数衰减，使得早期信息无法更新权重。 LSTM（Long Short-Term Memory） 通过引入门控机制和细胞状态，让网络能够自主选择记住或遗忘信息，从而有效捕捉长距离依赖。 二、LSTM的核心思想LSTM的核心是细胞状态（cell state）(C_t)，它像一条信息传送带，贯穿整个序列，只经过少量线性变换，梯度可以顺畅流动。三个门控单元控制信息的流入与流出：  遗忘门：决定丢弃哪些旧信息 输入门：决定存储哪些新信息 输出门：决定输出哪些信息   三、门控机制详解1. 遗忘门[f_t &#x3D; \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)]读取 (h_{t-1}) 和 (x_t)，输出0~1之间的值，1表示“完全保留”，0表示“完全遗忘”。 2. 输入门[i_t &#x3D; \sigma(W_i \cdot [h_{...</div></div></div><div class="recent-post-item"><div class="post_cover left"><a href="/2022/09/10/Py---%E5%85%B3%E4%BA%8ERNN/" title="循环神经网络（RNN）"><img class="post-bg" src="/img/bg_3.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="循环神经网络（RNN）"></a></div><div class="recent-post-info"><a class="article-title" href="/2022/09/10/Py---%E5%85%B3%E4%BA%8ERNN/" title="循环神经网络（RNN）">循环神经网络（RNN）</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2022-09-09T16:00:00.000Z" title="发表于 2022-09-10 00:00:00">2022-09-10</time></span></div><div class="content">循环神经网络（RNN）详解  循环神经网络（Recurrent Neural Network, RNN）是一类专门用于处理序列数据的神经网络。与传统前馈网络不同，RNN拥有记忆能力，能够捕捉时间序列中的依赖关系。 一、为什么需要RNN？传统神经网络（如全连接网络、CNN）假设输入之间相互独立，但在处理序列数据（文本、语音、时间序列）时，上下文信息至关重要。例如：  预测句子下一个词需要前文信息 语音识别需要考虑前后音节的关联  RNN通过引入循环连接，让信息在时间步之间传递，从而具备处理序列的能力。 二、RNN的核心原理结构RNN在每个时间步接收当前输入 (x_t) 和上一时间步的隐藏状态 (h_{t-1})，输出当前隐藏状态 (h_t) 和预测 (y_t)。  数学公式[h_t &#x3D; \tanh(W_{xh}x_t + W_{hh}h_{t-1} + b_h)][y_t &#x3D; W_{hy}h_t + b_y]  (x_t)：当前输入 (h_t)：当前隐藏状态（记忆） (W)：权重矩阵（所有时间步共享）  前向传播示例（PyTorch）12345678import...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/2022/07/22/Py---%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" title="机器学习与深度学习"><img class="post-bg" src="/img/bg_4.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="机器学习与深度学习"></a></div><div class="recent-post-info"><a class="article-title" href="/2022/07/22/Py---%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" title="机器学习与深度学习">机器学习与深度学习</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2022-07-21T16:00:00.000Z" title="发表于 2022-07-22 00:00:00">2022-07-22</time></span></div><div class="content">机器学习与深度学习：核心概念与入门实践  一、什么是机器学习？机器学习是一种让计算机从数据中自动学习规律和模式，并利用这些规律对新数据进行预测或决策的技术。简单来说，就是用数据训练模型，再用模型做预测。 核心要素 数据：训练模型的原料 模型：从数据中学习到的函数 目标：让模型在未知数据上表现良好（泛化能力）  二、机器学习的主要类型1. 监督学习数据带有标签（答案），模型学习输入到输出的映射。  分类：预测离散类别（如垃圾邮件识别） 回归：预测连续值（如房价预测）  2. 无监督学习数据无标签，模型发现数据内在结构。  聚类：将相似样本分组（如客户分群） 降维：压缩数据维度（如PCA）  3. 强化学习智能体通过与环境交互获得奖励，学习最优策略（如AlphaGo）。 三、深度学习简介深度学习是机器学习的一个子集，其核心是使用多层神经网络自动提取特征。它的优势在于：  自动特征工程，无需人工设计特征 适合处理高维数据（图像、文本、音频） 随着数据量和计算能力增加，性能持续提升  常用网络结构 CNN：处理网格状数据（图像） RNN&#x2F;LSTM：处理序列数据（文本、时间序列）...</div></div></div><div class="recent-post-item"><div class="post_cover left"><a href="/2022/05/18/Py---pythorch/" title="PyTorch基础入门：张量、自动求导与简单模型"><img class="post-bg" src="/img/bg_5.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="PyTorch基础入门：张量、自动求导与简单模型"></a></div><div class="recent-post-info"><a class="article-title" href="/2022/05/18/Py---pythorch/" title="PyTorch基础入门：张量、自动求导与简单模型">PyTorch基础入门：张量、自动求导与简单模型</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2022-05-17T16:00:00.000Z" title="发表于 2022-05-18 00:00:00">2022-05-18</time></span></div><div class="content">PyTorch 快速上手  123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899100101102103104105106107108109110111112113114115116117118119120121122123124125126127128129130131132133import torchimport torch.nn as nnimport torch.optim as optimimport numpy as np# ================== 1. 张量基础 ==================# 从列表创建t1 = torch.tensor([1, 2, 3])t2 = torch.tensor([[1.0, 2.0], [...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/2022/02/20/Py---numpy%E4%B8%8Epandas/" title="Python---NumPy与Pandas快速入门"><img class="post-bg" src="/img/bg_2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Python---NumPy与Pandas快速入门"></a></div><div class="recent-post-info"><a class="article-title" href="/2022/02/20/Py---numpy%E4%B8%8Epandas/" title="Python---NumPy与Pandas快速入门">Python---NumPy与Pandas快速入门</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2022-02-19T16:00:00.000Z" title="发表于 2022-02-20 00:00:00">2022-02-20</time></span></div><div class="content">数据分析必备：NumPy 与 Pandas 基础操作  123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899100101102103104105106107108109110111112113114115116117118119120121122123124125126127128129130131132133134135136137138139140141142143144145146147148149150151152153154import numpy as npimport pandas as pd# ================== NumPy 基础 ==================# 1. 创建数组arr1 = np.array([1, 2...</div></div></div></div><nav id="pagination"><div class="pagination"><span class="page-number current">1</span><a class="page-number" href="/page/2/#content-inner">2</a><a class="extend next" rel="next" href="/page/2/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://blog.anxko.cn/_astro/avatar.BCqx81S1_Z2wHDRh.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">一片云</div><div class="author-info-description">一片云落入掌心渺渺万里何处寻</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">13</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">16</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">1</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://space.bilibili.com/7670096?spm_id_from=333.1387.0.0"><i class="fa-brands fa-bilibili"></i><span>求关注喵</span></a><div class="card-info-social-icons"><a class="social-icon" href="/img/qq_friend.jpg" target="_blank" title="扫码加我QQ好友"><i class="fa-brands fa-qq" style="color: #24292e;"></i></a><a class="social-icon" href="/img/vx_friend.jpg" target="_blank" title="扫码加我微信好友"><i class="fa-brands fa-weixin" style="color: #4a7dbe;"></i></a></div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2024/01/15/Py---angchain/" title="LangChain 入门与实践指南"><img src="/img/bg_1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LangChain 入门与实践指南"/></a><div class="content"><a class="title" href="/2024/01/15/Py---angchain/" title="LangChain 入门与实践指南">LangChain 入门与实践指南</a><time datetime="2024-01-15T02:00:00.000Z" title="发表于 2024-01-15 10:00:00">2024-01-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2023/03/20/Py---%E9%9D%A9%E5%91%BD%E6%80%A7%E6%9E%B6%E6%9E%84Transformer/" title="Transformer"><img src="/img/bg_4.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Transformer"/></a><div class="content"><a class="title" href="/2023/03/20/Py---%E9%9D%A9%E5%91%BD%E6%80%A7%E6%9E%B6%E6%9E%84Transformer/" title="Transformer">Transformer</a><time datetime="2023-03-19T16:00:00.000Z" title="发表于 2023-03-20 00:00:00">2023-03-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2023/02/15/Py---Seq2Seq+Attention/" title="Seq2Seq + Attention"><img src="/img/bg_3.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Seq2Seq + Attention"/></a><div class="content"><a class="title" href="/2023/02/15/Py---Seq2Seq+Attention/" title="Seq2Seq + Attention">Seq2Seq + Attention</a><time datetime="2023-02-14T16:00:00.000Z" title="发表于 2023-02-15 00:00:00">2023-02-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2022/12/18/Py---Seq2Seq%E6%A8%A1%E5%9E%8B%E5%88%9D%E8%AF%86/" title="序列到序列模型(Seq2Seq)"><img src="/img/bg_5.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="序列到序列模型(Seq2Seq)"/></a><div class="content"><a class="title" href="/2022/12/18/Py---Seq2Seq%E6%A8%A1%E5%9E%8B%E5%88%9D%E8%AF%86/" title="序列到序列模型(Seq2Seq)">序列到序列模型(Seq2Seq)</a><time datetime="2022-12-17T16:00:00.000Z" title="发表于 2022-12-18 00:00:00">2022-12-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2022/11/20/Py---LSTM%E7%9A%84%E6%BC%94%E8%BF%9BGRU/" title="门控循环单元（GRU）"><img src="/img/bg_1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="门控循环单元（GRU）"/></a><div class="content"><a class="title" href="/2022/11/20/Py---LSTM%E7%9A%84%E6%BC%94%E8%BF%9BGRU/" title="门控循环单元（GRU）">门控循环单元（GRU）</a><time datetime="2022-11-19T16:00:00.000Z" title="发表于 2022-11-20 00:00:00">2022-11-20</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>分类</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/"><span class="card-category-list-name">技术笔记</span><span class="card-category-list-count">3</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/Python-%E5%9F%BA%E7%A1%80-%E7%BC%96%E7%A8%8B/" style="font-size: 1.1em; color: #999">Python 基础 编程</a> <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-Seq2Seq-%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6-%E6%9C%BA%E5%99%A8%E7%BF%BB%E8%AF%91-PyTorch/" style="font-size: 1.1em; color: #999">深度学习 Seq2Seq 注意力机制 机器翻译 PyTorch</a> <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-Seq2Seq-%E6%9C%BA%E5%99%A8%E7%BF%BB%E8%AF%91-%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6-PyTorch/" style="font-size: 1.1em; color: #999">深度学习 Seq2Seq 机器翻译 注意力机制 PyTorch</a> <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-RNN-LSTM-GRU-%E5%BA%8F%E5%88%97%E6%A8%A1%E5%9E%8B/" style="font-size: 1.1em; color: #999">深度学习 RNN LSTM GRU 序列模型</a> <a href="/tags/Python-%E8%BF%9B%E9%98%B6-%E8%A3%85%E9%A5%B0%E5%99%A8-OOP/" style="font-size: 1.1em; color: #999">Python 进阶 装饰器 OOP</a> <a href="/tags/LLM/" style="font-size: 1.1em; color: #999">LLM</a> <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-Transformer-%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6-NLP-PyTorch/" style="font-size: 1.1em; color: #999">深度学习 Transformer 注意力机制 NLP PyTorch</a> <a href="/tags/Python-%E9%AB%98%E7%BA%A7-%E5%B9%B6%E5%8F%91-%E5%BC%82%E6%AD%A5-%E5%85%83%E7%B1%BB/" style="font-size: 1.1em; color: #999">Python 高级 并发 异步 元类</a> <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-GRU-RNN-%E5%BA%8F%E5%88%97%E6%A8%A1%E5%9E%8B-PyTorch/" style="font-size: 1.1em; color: #999">深度学习 GRU RNN 序列模型 PyTorch</a> <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-LSTM-RNN-%E5%BA%8F%E5%88%97%E6%A8%A1%E5%9E%8B-PyTorch/" style="font-size: 1.1em; color: #999">深度学习 LSTM RNN 序列模型 PyTorch</a> <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-AI-Python/" style="font-size: 1.1em; color: #999">机器学习 深度学习 AI Python</a> <a href="/tags/Python/" style="font-size: 1.1em; color: #999">Python</a> <a href="/tags/Python-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90-NumPy-Pandas/" style="font-size: 1.1em; color: #999">Python 数据分析 NumPy Pandas</a> <a href="/tags/LangChain/" style="font-size: 1.1em; color: #999">LangChain</a> <a href="/tags/Python-PyTorch-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" style="font-size: 1.1em; color: #999">Python PyTorch 深度学习</a> <a href="/tags/AI%E5%BC%80%E5%8F%91/" style="font-size: 1.1em; color: #999">AI开发</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>归档</span>
+      <a class="card-more-btn" href="/archives/"
+            title="查看更多">
+            <i class="fas fa-angle-right"></i>
+          </a>
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2024/01/">
+            <span class="card-archive-list-date">
+              一月 2024
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2023/03/">
+            <span class="card-archive-list-date">
+              三月 2023
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2023/02/">
+            <span class="card-archive-list-date">
+              二月 2023
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2022/12/">
+            <span class="card-archive-list-date">
+              十二月 2022
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2022/11/">
+            <span class="card-archive-list-date">
+              十一月 2022
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2022/10/">
+            <span class="card-archive-list-date">
+              十月 2022
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2022/09/">
+            <span class="card-archive-list-date">
+              九月 2022
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2022/07/">
+            <span class="card-archive-list-date">
+              七月 2022
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">13</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-03-24T15:43:55.153Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer" style="background: transparent;"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 一片云</span></div><div class="footer_custom_text">欢迎来到我的博客!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script><div class="js-pjax"><script>window.typedJSFn = {
+  init: str => {
+    window.typed = new Typed('#subtitle', Object.assign({
+      strings: str,
+      startDelay: 300,
+      typeSpeed: 150,
+      loop: true,
+      backSpeed: 50,
+    }, null))
+  },
+  run: subtitleType => {
+    if (true) {
+      if (typeof Typed === 'function') {
+        subtitleType()
+      } else {
+        btf.getScript('https://cdn.jsdelivr.net/npm/typed.js@3.0.0/dist/typed.umd.min.js').then(subtitleType)
+      }
+    } else {
+      subtitleType()
+    }
+  },
+  processSubtitle: (content, extraContents = []) => {
+    if (true) {
+      const sub = ["一片云落入掌心,渺渺万里何处去","只记取离别时的你, 仍年少意气"].slice()
+
+      if (extraContents.length > 0) {
+        sub.unshift(...extraContents)
+      }
+
+      if (typeof content === 'string') {
+        sub.unshift(content)
+      } else if (Array.isArray(content)) {
+        sub.unshift(...content)
+      }
+
+      sub.length > 0 && typedJSFn.init(sub)
+    } else {
+      document.getElementById('subtitle').textContent = typeof content === 'string' ? content :
+        (Array.isArray(content) && content.length > 0 ? content[0] : '')
+    }
+  }
+}
+btf.addGlobalFn('pjaxSendOnce', () => { typed.destroy() }, 'typedDestroy')
+</script><script>function subtitleType () {
+  typedJSFn.processSubtitle(["一片云落入掌心,渺渺万里何处去","只记取离别时的你, 仍年少意气"])
+}
+typedJSFn.run(subtitleType)</script></div><div class="aplayer no-destroy" data-id="17729789137" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"model":{"jsonPath":"/live2dw/assets/hijiki.model.json"},"display":{"position":"left","width":150,"height":350},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginModelPath":"assets/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>
