@@ -70,7 +70,7 @@ default_top_img: transparent
 
 
 # The banner image of index page
-index_img: https://www.shimmerl.top/themes/theme-Serenity/assets/public/labixiaoxi.webp
+index_img: https://www.yyyzyyyz.cn/butterflyimg/img/QQ%E6%88%AA%E5%9B%BE20230309232951.png
 
 # The banner image of archive page
 archive_img: transparent
@@ -100,7 +100,7 @@ footer_img: transparent
 # Website Background
 # Can set it to color, image URL or an array containing colors and/or image URLs
 # If an array is provided, a random background will be selected from the array on each load
-background: https://www.shimmerl.top/themes/theme-Serenity/assets/public/labixiaoxi.webp
+background: https://www.yyyzyyyz.cn/butterflyimg/img/QQ%E6%88%AA%E5%9B%BE20230309232951.png
 
 cover:
   # Disable the cover or not
