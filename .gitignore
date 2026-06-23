@@ -1,1 +1,9 @@
-node_modules
+node_modules/
+public/
+site_b/
+.deploy_git/
+db.json
+.DS_Store
+Thumbs.db
+*.log
+.claude/
